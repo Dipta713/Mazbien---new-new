@@ -6,3 +6,4 @@ export const FACEBOOK_URL = "https://www.facebook.com/";
 export const MAIN_SITE = "https://mazbienintellihub.ca";
 export const CONTACT_EMAIL = "info@mazbienintellihub.ca";
 export const ADDRESS = "201-7730 Macleod Trail SE, Calgary, Alberta T2H 0L9";
+export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS);

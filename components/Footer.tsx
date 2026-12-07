@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import Logo from "./Logo";
-import { ADDRESS, CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, MAIN_SITE } from "@/lib/links";
+import { ADDRESS, CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, MAIN_SITE, MAPS_URL } from "@/lib/links";
 
 export default function Footer() {
   const social = "grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:bg-sun hover:text-ink";
@@ -12,7 +12,7 @@ export default function Footer() {
           <Logo light />
           {/* >>> EDIT HERE: FOOTER - ABOUT BLURB <<< */}
           <p className="mt-4 max-w-sm text-white/70">Practical AI and tech training for kids, teens, professionals and growing businesses. Online or at our Calgary centre.</p>
-          <p className="mt-4 text-sm text-white/60">{ADDRESS}<br />{CONTACT_EMAIL}</p>
+          <p className="mt-4 text-sm text-white/60"><a href={MAPS_URL} target="_blank" rel="noreferrer" className="underline">{ADDRESS}</a><br />{CONTACT_EMAIL}</p>
         </div>
         <div>
           {/* >>> EDIT HERE: FOOTER - COMPANY LINKS <<< */}

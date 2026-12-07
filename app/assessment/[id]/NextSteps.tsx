@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, CreditCard, Lock, MapPin, Video } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { ADDRESS } from "@/lib/links";
 
 type ApiError = { service: string; code: string; userMessage: string };
 type Booking = { startsAt: string; meetLink: string | null; type: "video" | "in_person" };
@@ -132,9 +133,9 @@ export default function NextSteps({ assessmentId }: { assessmentId: string }) {
     setMonth(`${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, "0")}`);
     setPickedDay(null); setPicked(null); setBookErr(null);
   }
-  const officeLink = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(address || "")}&destination=${encodeURIComponent("Calgary, AB")}&travelmode=transit`;
+  const officeLink = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(address || "")}&destination=${encodeURIComponent(ADDRESS)}&travelmode=transit`;
   const unlocked = deposit !== "none";
-
+  
   return (
     <div className="mt-10 space-y-6 text-left">
       {/* ===== 1. DEPOSIT (Stripe) ===== */}
