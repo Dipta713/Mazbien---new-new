@@ -33,10 +33,20 @@ export async function POST(req: Request) {
     receiptUrl = s.payment_intent?.latest_charge?.receipt_url ?? null;
   }
 
-  const { error } = await supabase.from("assessment_package_choices")
+  // .select() makes Supabase return the rows it changed, so we can tell if the update really saved.
+  const { data: updated, error } = await supabase.from("assessment_package_choices")
     .update({ deposit_status: status, receipt_url: receiptUrl, paid_at: new Date().toISOString() })
-    .eq("assessment_id", assessmentId);
-  if (error) return failJson("app", "db_error", error.message, 500);
+    .eq("assessment_id", assessmentId)
+    .select("assessment_id");
+  if (error) {
+    logIntegration({ service: "stripe", action: "deposit.save", ok: false, detail: error.message, assessmentId });
+    return failJson("app", "db_error", error.message, 500);
+  }
+  if (!updated || updated.length === 0) {
+    // Update ran with no error but changed 0 rows. Usually a Supabase RLS policy blocking the update.
+    logIntegration({ service: "stripe", action: "deposit.save", ok: false, detail: "update changed 0 rows (check RLS on assessment_package_choices)", assessmentId });
+    return failJson("app", "db_not_saved", "Your payment went through, but we could not save it. Please message the consultant.", 500);
+  }
 
   // Email with the full breakdown. If this fails the deposit is still saved.
   let emailSent = false;
