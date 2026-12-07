@@ -2,6 +2,7 @@
 // Shown on the "Sent to a consultant" screen: 1) deposit (Stripe), 2) book a meeting (Google Calendar + Google Maps).
 // Meeting times stay locked until the deposit is paid.
 import { useEffect, useState } from "react";
+import MeetLink from "@/components/MeetLink";
 import { CalendarDays, ChevronLeft, ChevronRight, CreditCard, Lock, MapPin, Video } from "lucide-react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -176,7 +177,7 @@ export default function NextSteps({ assessmentId }: { assessmentId: string }) {
           <div className="mt-4 rounded-2xl bg-mint-soft p-5">
             <p className="font-bold">You are booked ✓</p>
             <p className="mt-1">{dayLabel(booking.startsAt)} at {timeLabel(booking.startsAt)} (Calgary time)</p>
-            {booking.type === "video" && booking.meetLink && <p className="mt-2"><a className="font-bold text-brand underline" href={booking.meetLink} target="_blank" rel="noreferrer">Open the Google Meet link</a></p>}
+            {booking.type === "video" && booking.meetLink && <p className="mt-2"><MeetLink className="font-bold text-brand underline" href={booking.meetLink} label="Open the Google Meet link" /></p>}
             <p className="mt-2 text-sm text-ink/65">{bookEmailSent === true ? "We emailed you the details. " : ""}Google also sends a Calendar invite to your email. You can see this meeting any time on <Link className="font-bold underline" href={`/dashboard/${assessmentId}`}>your page</Link>.</p>
           </div>
         ) : !depositLoaded ? (

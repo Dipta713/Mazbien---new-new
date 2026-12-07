@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import MeetLink from "@/components/MeetLink";
 import { getSessionInfo } from "@/lib/supabase/server";
 import Link from "next/link";
 import MessageBox from "./MessageBox";
@@ -80,7 +81,7 @@ export default async function AssessmentView({ params }: { params: { id: string 
                 <p className="mt-1 text-lg font-bold">{when(meeting.starts_at)} (Calgary time)</p>
                 {meeting.meeting_type === "video" ? (
                   meeting.meet_link ? (
-                    <a className="btn btn-primary mt-3 inline-flex" href={meeting.meet_link} target="_blank" rel="noreferrer">Join the video call</a>
+                    <MeetLink className="btn btn-primary mt-3 inline-flex" href={meeting.meet_link} label="Join the video call" />
                   ) : <p className="mt-1 text-sm text-ink/65">Video call. The link is in your calendar invite.</p>
                 ) : (
                   <p className="mt-1 text-sm text-ink/65">In person{meeting.client_address ? `. You are starting from: ${meeting.client_address}` : ""}</p>

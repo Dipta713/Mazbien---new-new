@@ -4,6 +4,7 @@ import { failJson, logIntegration } from "@/lib/integrationLog";
 import { sendEmail } from "@/lib/email";
 import { getQuote } from "@/lib/quote";
 import { bookingEmail } from "@/lib/emailTemplates";
+import { scheduleBot } from "@/lib/recall";
 
 export async function POST(req: Request) {
   const supabase = createClient();
@@ -41,6 +42,9 @@ export async function POST(req: Request) {
     logIntegration({ service: "google_calendar", action: "events.insert", ok: false, status: err.status, detail: `${err.code}: ${err.message} (saved without calendar event)`, assessmentId });
   }
 
+  // Free note-taker: a bot joins the Google Meet when it starts. If this fails the booking still stands.
+  const botId = type === "video" && ev.meetLink ? await scheduleBot(ev.meetLink, new Date(startMs).toISOString(), assessmentId) : null;
+
   const { error } = await supabase.from("consultations").upsert({
     assessment_id: assessmentId, starts_at: new Date(startMs).toISOString(), ends_at: new Date(endMs).toISOString(),
     meeting_type: type, client_address: address ?? null, meet_link: ev.meetLink, google_event_id: ev.eventId,
@@ -48,6 +52,12 @@ export async function POST(req: Request) {
   if (error) {
     logIntegration({ service: "google_calendar", action: "consultations.upsert", ok: false, detail: error.message, assessmentId });
     return failJson("app", "db_error", "We could not save your booking. Please try again or message the consultant.", 500);
+  }
+
+  // Saved separately so a missing 006 migration can never break a booking.
+  if (botId) {
+    const { error: botErr } = await supabase.from("consultations").update({ recall_bot_id: botId }).eq("assessment_id", assessmentId);
+    if (botErr) logIntegration({ service: "recall", action: "save bot id", ok: false, detail: `${botErr.message} (run supabase/migrations/006_recall_bot.sql)`, assessmentId });
   }
 
   // Booking email with the meeting details and the total. If this fails the booking still stands.
