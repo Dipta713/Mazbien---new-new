@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="AI Foundations Certificate"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9F7EF"/><stop offset="1" stop-color="#FFF1CC"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="700" cy="90" r="130" fill="#FFC247" opacity=".35"/><circle cx="80" cy="530" r="160" fill="#E8590C" opacity=".12"/>
+
+<ellipse cx="400" cy="535" rx="260" ry="16" fill="#000" opacity=".08"/>
+<rect x="110" y="95" width="580" height="400" rx="22" fill="#FFFFFF"/>
+<rect x="136" y="121" width="528" height="348" rx="14" fill="none" stroke="#E8590C" stroke-width="6"/>
+<rect x="136" y="121" width="528" height="348" rx="14" fill="none" stroke="#FFC247" stroke-width="2" transform="translate(10 10) scale(.975)"/>
+<g stroke-linecap="round"><path d="M250 190 H550" stroke="#231F20" stroke-width="18"/><path d="M300 240 H500" stroke="#231F20" stroke-width="12" opacity=".4"/><path d="M200 330 H420" stroke="#231F20" stroke-width="10" opacity=".25"/><path d="M200 365 H380" stroke="#231F20" stroke-width="10" opacity=".25"/></g>
+<path d="M545 395 L525 470 L565 450 L605 470 L585 395Z" fill="#B84508"/>
+<circle cx="565" cy="380" r="52" fill="#E8590C"/><circle cx="565" cy="380" r="38" fill="none" stroke="#FFF1E6" stroke-width="5"/>
+<path d="M565 355 L572 374 L592 376 L577 389 L582 409 L565 398 L548 409 L553 389 L538 376 L558 374Z" fill="#FFC247"/>
+</svg>

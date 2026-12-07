@@ -13,7 +13,7 @@ export function calendarConfigured() {
   return !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_REFRESH_TOKEN);
 }
 
-async function accessToken(): Promise<string> {
+export async function accessToken(): Promise<string> {
   if (!calendarConfigured()) throw new GoogleError("not_configured", "Google Calendar keys are missing in .env.local", 503);
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",

@@ -33,7 +33,7 @@ ${q.receiptUrl ? `<p><a href="${q.receiptUrl}">View your payment receipt</a></p>
 
 export function bookingEmail(q: Quote, o: { when: string; type: "video" | "in_person"; meetLink: string | null; address?: string | null; dashboardUrl: string }) {
   const where = o.type === "video"
-    ? (o.meetLink ? `<p>Video call: <a href="${o.meetLink}">${o.meetLink}</a></p>` : "<p>Video call. The Google Meet link is in your calendar invite.</p>")
+    ? (o.meetLink ? `<p>Video call: <a href="${o.meetLink}">${o.meetLink}</a></p>` : "<p>Video call. Your consultant will send the meeting link before the call.</p>")
     : `<p>In person${o.address ? `. You are starting from: ${esc(o.address)}` : ""}.</p>`;
   return {
     subject: `Your Mazbien meeting: ${o.when}`,

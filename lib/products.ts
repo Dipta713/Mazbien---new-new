@@ -9,6 +9,7 @@ export type Product = {
     price: number;
     was?: number;
     image?: string; // a photo URL, or a file in /public/shop like "/shop/hoodie.svg"
+    fallback?: string; // shown if the photo ever fails to load (a local file, so it always works)
     blurb: string;
     learn: string[]; // "What you will learn" (or "what you get" for merch)
     plan?: { label: string; items: string[] }[]; // weekly / monthly lesson plan
@@ -39,7 +40,7 @@ export type Product = {
   
     // ---------- LESSON PLANS ----------
     {
-      id: "learn-python-weekly", kind: "lesson", name: "Learn Python: 6-Week Plan", price: 59, was: 79, image: PHOTOS.code,
+      id: "learn-python-weekly", kind: "lesson", name: "Learn Python: 6-Week Plan", price: 59, was: 79, image: PHOTOS.code, fallback: "/shop/python-plan.svg",
       blurb: "A beginner plan for people who have never coded. One topic each week, with practice.",
       learn: ["Write and run your first Python programs", "Use variables, loops and functions", "Build 2 small projects"],
       plan: [
@@ -52,7 +53,7 @@ export type Product = {
       ],
     },
     {
-      id: "ai-basics-weekly", kind: "lesson", name: "AI Basics: 4-Week Lesson Plan", price: 39, image: PHOTOS.laptops,
+      id: "ai-basics-weekly", kind: "lesson", name: "AI Basics: 4-Week Lesson Plan", price: 39, image: PHOTOS.laptops, fallback: "/shop/ai-basics.svg",
       blurb: "A beginner plan you can follow at home, one short lesson a week.",
       learn: ["What AI is and how it works", "How to write good prompts", "Using AI safely at work and school"],
       plan: [
@@ -63,7 +64,7 @@ export type Product = {
       ],
     },
     {
-      id: "kids-coding-monthly", kind: "lesson", name: "Kids Coding: 3-Month Plan", price: 79, was: 99, image: PHOTOS.workshop,
+      id: "kids-coding-monthly", kind: "lesson", name: "Kids Coding: 3-Month Plan", price: 79, was: 99, image: PHOTOS.workshop, fallback: "/shop/kids-coding.svg",
       blurb: "A monthly plan that takes kids from first blocks to their first game.",
       learn: ["Think like a programmer", "Build simple games and animations", "Debug their own projects"],
       plan: [
@@ -73,7 +74,7 @@ export type Product = {
       ],
     },
     {
-      id: "data-skills-monthly", kind: "lesson", name: "Data Skills for Work: 2-Month Plan", price: 69, image: PHOTOS.meeting,
+      id: "data-skills-monthly", kind: "lesson", name: "Data Skills for Work: 2-Month Plan", price: 69, image: PHOTOS.meeting, fallback: "/shop/data-skills.svg",
       blurb: "A practical plan for professionals who want to work with data.",
       learn: ["Clean and organize messy data", "Build charts that make sense", "Present findings to your team"],
       plan: [
@@ -84,7 +85,7 @@ export type Product = {
   
     // ---------- CERTIFICATES ----------
     {
-      id: "cert-ai-foundations", kind: "certificate", name: "AI Foundations Certificate", price: 149, was: 199, image: PHOTOS.team,
+      id: "cert-ai-foundations", kind: "certificate", name: "AI Foundations Certificate", price: 149, was: 199, image: PHOTOS.team, fallback: "/shop/cert-ai-foundations.svg",
       blurb: "Finish 6 short modules and earn a shareable certificate (prototype only, not a real credential).",
       learn: ["Core AI ideas in plain language", "Everyday AI tools for work", "Ethics, privacy and safe use"],
       plan: [
@@ -94,7 +95,7 @@ export type Product = {
       ],
     },
     {
-      id: "cert-ai-business", kind: "certificate", name: "AI for Business Certificate", price: 249, image: PHOTOS.mentor,
+      id: "cert-ai-business", kind: "certificate", name: "AI for Business Certificate", price: 249, image: PHOTOS.mentor, fallback: "/shop/cert-ai-business.svg",
       blurb: "For teams and owners who want to use AI in real business tasks (prototype only).",
       learn: ["Find where AI saves time in your business", "Write policies for your team", "Measure results"],
       plan: [

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="AI Basics lesson plan"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1CC"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="700" cy="90" r="130" fill="#FFC247" opacity=".35"/><circle cx="80" cy="530" r="160" fill="#E8590C" opacity=".12"/>
+
+<ellipse cx="400" cy="530" rx="240" ry="16" fill="#000" opacity=".08"/>
+<path d="M120 120 H470 Q510 120 510 160 V265 Q510 305 470 305 H260 L190 365 V305 H160 Q120 305 120 265Z" fill="#FFFFFF"/>
+<g stroke-width="16" stroke-linecap="round"><path d="M165 180 H440" stroke="#231F20" opacity=".8"/><path d="M165 225 H380" stroke="#231F20" opacity=".35"/><path d="M165 265 H320" stroke="#231F20" opacity=".35"/></g>
+<path d="M680 255 H370 Q330 255 330 295 V400 Q330 440 370 440 H590 L650 500 V440 H680 Q720 440 720 400 V295 Q720 255 680 255Z" fill="#E8590C"/>
+<g fill="#FFF1E6"><circle cx="420" cy="348" r="16"/><circle cx="480" cy="348" r="16"/><circle cx="540" cy="348" r="16"/></g>
+<g fill="#FFC247"><path d="M640 130 L656 175 L701 191 L656 207 L640 252 L624 207 L579 191 L624 175Z"/><path d="M720 90 L728 112 L750 120 L728 128 L720 150 L712 128 L690 120 L712 112Z" opacity=".8"/></g>
+</svg>

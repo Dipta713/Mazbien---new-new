@@ -25,7 +25,9 @@ export async function GET(req: Request) {
     return Response.json({ ok: true, slots });
   } catch (e) {
     const err = e instanceof GoogleError ? e : new GoogleError("unknown", (e as Error).message);
-    logIntegration({ service: "google_calendar", action: "freeBusy", ok: false, status: err.status, detail: `${err.code}: ${err.message}` });
-    return failJson("google_calendar", err.code, "We could not load the consultant's calendar right now. Your request is saved, so you can message the consultant to pick a time instead.");
+    logIntegration({ service: "google_calendar", action: "freeBusy", ok: false, status: err.status, detail: `${err.code}: ${err.message} (showing default times)` });
+    // Fallback: show the normal weekday 9-5 times so booking still works while Google is down.
+    const fallback = candidateSlots().filter((s) => monthOf(s.start) === month).map((s) => new Date(s.start).toISOString());
+    return Response.json({ ok: true, slots: fallback, fallback: true });
   }
 }

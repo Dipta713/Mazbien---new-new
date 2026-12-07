@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Learn Python lesson plan"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1E6"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="700" cy="90" r="130" fill="#FFC247" opacity=".35"/><circle cx="80" cy="530" r="160" fill="#E8590C" opacity=".12"/>
+
+<ellipse cx="400" cy="520" rx="260" ry="18" fill="#000" opacity=".1"/>
+<rect x="130" y="110" width="540" height="380" rx="26" fill="#231F20"/>
+<rect x="130" y="110" width="540" height="62" rx="26" fill="#3A3436"/><rect x="130" y="146" width="540" height="26" fill="#3A3436"/>
+<circle cx="172" cy="141" r="10" fill="#D9381E"/><circle cx="206" cy="141" r="10" fill="#FFC247"/><circle cx="240" cy="141" r="10" fill="#19C6A1"/>
+<g stroke-width="16" stroke-linecap="round">
+<path d="M175 225 H260" stroke="#FFC247"/><path d="M285 225 H410" stroke="#FFF1E6"/>
+<path d="M205 275 H300" stroke="#19C6A1"/><path d="M325 275 H470" stroke="#FFF1E6"/>
+<path d="M205 325 H255" stroke="#E8590C"/><path d="M280 325 H360" stroke="#FFC247"/><path d="M385 325 H520" stroke="#FFF1E6"/>
+<path d="M175 375 H230" stroke="#FFC247"/><path d="M255 375 H380" stroke="#19C6A1"/>
+<path d="M205 425 H330" stroke="#FFF1E6" opacity=".6"/></g>
+<rect x="520" y="390" width="120" height="70" rx="18" fill="#E8590C"/>
+<text x="580" y="438" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#FFF1E6" text-anchor="middle">.py</text>
+</svg>

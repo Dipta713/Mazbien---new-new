@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Kids Coding lesson plan"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9F7EF"/><stop offset="1" stop-color="#FFF1CC"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="700" cy="90" r="130" fill="#FFC247" opacity=".35"/><circle cx="80" cy="530" r="160" fill="#E8590C" opacity=".12"/>
+
+<ellipse cx="400" cy="520" rx="250" ry="17" fill="#000" opacity=".1"/>
+<g>
+<rect x="150" y="360" width="250" height="100" rx="22" fill="#E8590C"/><rect x="190" y="338" width="60" height="30" rx="10" fill="#E8590C"/>
+<rect x="230" y="250" width="250" height="100" rx="22" fill="#FFC247"/><rect x="270" y="228" width="60" height="30" rx="10" fill="#FFC247"/>
+<rect x="310" y="140" width="250" height="100" rx="22" fill="#19C6A1"/><rect x="350" y="118" width="60" height="30" rx="10" fill="#19C6A1"/>
+</g>
+<g stroke="#FFF1E6" stroke-width="14" stroke-linecap="round"><path d="M190 410 H340"/><path d="M270 300 H420" stroke="#231F20" opacity=".7"/><path d="M350 190 H500"/></g>
+<path d="M650 250 L678 320 L752 326 L696 374 L714 446 L650 407 L586 446 L604 374 L548 326 L622 320Z" fill="#FFC247" stroke="#E8590C" stroke-width="10" stroke-linejoin="round"/>
+<circle cx="632" cy="368" r="9" fill="#231F20"/><circle cx="668" cy="368" r="9" fill="#231F20"/><path d="M630 392 Q650 410 670 392" fill="none" stroke="#231F20" stroke-width="8" stroke-linecap="round"/>
+</svg>

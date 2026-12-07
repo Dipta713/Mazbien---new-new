@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     return failJson("app", "db_error", error.message, 500);
   }
   if (!updated || updated.length === 0) {
-    // Update ran with no error but changed 0 rows. Usually a Supabase RLS policy blocking the update.
+    // Update ran with no error but changed 0 rows. Usually a Supabase RLS policy (for example a demo assessment you do not own).
     logIntegration({ service: "stripe", action: "deposit.save", ok: false, detail: "update changed 0 rows (check RLS on assessment_package_choices)", assessmentId });
     return failJson("app", "db_not_saved", "Your payment went through, but we could not save it. Please message the consultant.", 500);
   }
