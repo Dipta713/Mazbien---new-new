@@ -13,6 +13,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import Photo from "@/components/Photo";
 import { PHOTOS } from "@/lib/photos";
+import { CONTACT_EMAIL } from "@/lib/links";
 
 // >>> EDIT HERE: HOME - PROGRAM CARDS (title, text, photo, link) <<<
 const PROGRAMS = [
@@ -125,6 +126,7 @@ export default function Home() {
           <div className="relative mt-8">
             <Link href="/contact" className="btn bg-white text-ink hover:bg-white/90">Book a free consultation</Link>
           </div>
+          <p className="relative mt-6 text-white/90">Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline underline-offset-2 hover:text-ink">{CONTACT_EMAIL}</a></p>
         </div>
       </section>
     </>

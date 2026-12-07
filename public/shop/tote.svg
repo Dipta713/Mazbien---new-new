@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="AI tote bag"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1E6"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="690" cy="90" r="120" fill="#FFC247" opacity=".35"/><circle cx="90" cy="520" r="150" fill="#E8590C" opacity=".12"/>
+<ellipse cx="400" cy="558" rx="190" ry="16" fill="#000" opacity=".1"/>
+<path d="M300 210 Q300 60 400 60 Q500 60 500 210" fill="none" stroke="#C2410C" stroke-width="22" stroke-linecap="round"/>
+<path d="M215 200 H585 L625 540 H175Z" fill="#F7E3C8"/>
+<path d="M215 200 H585 L596 300 H204Z" fill="#000" opacity=".05"/>
+<path d="M215 200 H585" stroke="#D9B98F" stroke-width="8"/>
+<path d="M175 540 H625" stroke="#D9B98F" stroke-width="8"/>
+<circle cx="400" cy="385" r="105" fill="#E8590C"/>
+<g fill="none" stroke="#FFF1E6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M345 440 L375 330 L405 440"/><path d="M355 410 H395"/><path d="M440 330 V440"/></g>
+<circle cx="470" cy="312" r="14" fill="#FFC247"/>
+<path d="M225 232 L250 520" stroke="#fff" stroke-width="6" opacity=".35" stroke-dasharray="14 12"/>
+</svg>

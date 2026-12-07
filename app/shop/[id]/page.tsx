@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { KIND_LABEL, PRODUCTS, findProduct, money } from "@/lib/products";
 import AddToCartButton from "@/components/AddToCartButton";
-import { Tile } from "../page";
+import ProductImage from "@/components/ProductImage";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ id: p.id }));
@@ -18,7 +18,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <Link href="/shop" className="inline-flex items-center gap-1 text-sm font-bold text-ink/60 hover:text-ink"><ChevronLeft size={16} /> Back to the shop</Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <Tile p={p} big />
+        <ProductImage p={p} big />
         <div>
           <span className="chip bg-brand-soft text-brand-deep">{KIND_LABEL[p.kind]}</span>
           <h1 className="mt-3 font-display text-4xl font-extrabold sm:text-5xl">{p.name}</h1>

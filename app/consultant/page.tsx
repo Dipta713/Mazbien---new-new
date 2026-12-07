@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionInfo } from "@/lib/supabase/server";
 import { one, shortDate } from "@/lib/format";
+import WeeklyReport from "./WeeklyReport";
 
 export const metadata = { title: "Consultant dashboard | Mazbien IntelliHub" };
 
@@ -33,6 +34,8 @@ export default async function ConsultantHome({ searchParams }: { searchParams: {
     const choice = one(a.assessment_package_choices as unknown as { packages: { name: string } | { name: string }[] | null } | null);
     return { id: a.id, status: a.status, submitted_at: a.submitted_at, org, tier: one(choice?.packages ?? null)?.name ?? "—" };
   });
+  // Latest saved weekly report (if the weekly_reports table does not exist yet, this is just empty)
+  const { data: latestReport } = await supabase.from("weekly_reports").select("body,created_at").order("created_at", { ascending: false }).limit(1).maybeSingle();
   const filter = searchParams.status;
   const shown = filter ? rows.filter((r) => r.status === filter) : rows;
   const count = (s: string) => rows.filter((r) => r.status === s).length;
@@ -49,6 +52,8 @@ export default async function ConsultantHome({ searchParams }: { searchParams: {
           <div key={l as string} className={`rounded-3xl p-6 ${c}`}><p className="font-display text-4xl font-extrabold">{n}</p><p className="font-semibold text-ink/70">{l}</p></div>
         ))}
       </div>
+
+      <WeeklyReport initial={latestReport ?? null} />
 
       <div className="mt-8 flex gap-2">{tab("All")}{tab("Waiting for review", "submitted")}{tab("Approved", "approved")}</div>
 

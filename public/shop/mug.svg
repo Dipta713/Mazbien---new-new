@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Code and Coffee mug"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1E6"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="690" cy="90" r="120" fill="#FFC247" opacity=".35"/><circle cx="90" cy="520" r="150" fill="#E8590C" opacity=".12"/>
+<ellipse cx="380" cy="508" rx="190" ry="20" fill="#000" opacity=".12"/>
+<path d="M540 230 Q680 225 676 335 Q672 440 530 430" fill="none" stroke="#C2410C" stroke-width="34" stroke-linecap="round"/>
+<path d="M205 170 H555 V420 Q555 500 475 500 H285 Q205 500 205 420Z" fill="#E8590C"/>
+<ellipse cx="380" cy="170" rx="175" ry="34" fill="#C2410C"/>
+<ellipse cx="380" cy="170" rx="150" ry="24" fill="#5B2A12"/>
+<path d="M205 170 V420 Q205 500 285 500 H300 Q230 480 230 410 V200Z" fill="#FFF" opacity=".15"/>
+<g fill="none" stroke="#FFF1E6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M335 290 L290 335 L335 380"/><path d="M425 290 L470 335 L425 380"/><path d="M400 280 L360 395" stroke="#FFC247"/></g>
+<g fill="none" stroke="#E8590C" stroke-width="12" stroke-linecap="round" opacity=".55">
+<path d="M320 120 Q300 90 320 60 Q340 30 320 5"/><path d="M380 125 Q360 95 380 65 Q400 35 380 10"/><path d="M440 120 Q420 90 440 60 Q460 30 440 5"/></g>
+</svg>

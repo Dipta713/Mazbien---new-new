@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import Panel from "./Panel";
+import Transcript from "./Transcript";
 import { getSessionInfo } from "@/lib/supabase/server";
 import { one, shortDate } from "@/lib/format";
 import type { Addon, Pkg } from "@/lib/types";
@@ -30,6 +31,9 @@ export default async function Review({ params }: { params: { id: string } }) {
     supabase.from("assessment_addons").select("addon_id").eq("assessment_id", id),
     supabase.from("consultant_notes").select("id,body,created_at").eq("assessment_id", id).order("created_at", { ascending: false }),
   ]);
+
+  // Saved AI meeting summary (empty if the 004 migration has not been run yet)
+  const { data: meeting } = await supabase.from("assessments").select("meeting_summary,meeting_summary_at").eq("id", id).maybeSingle();
 
   const org = one(a.organizations as unknown as { name: string; industry: string | null; employee_range: string | null } | null);
   const depts = ((a.assessment_departments ?? []) as unknown as { other_label: string | null; departments: { name: string; is_other: boolean } | { name: string; is_other: boolean }[] | null }[])
@@ -77,6 +81,7 @@ export default async function Review({ params }: { params: { id: string } }) {
               ))}
             </ul>
           </div>
+          <Transcript assessmentId={id} saved={meeting?.meeting_summary ? { summary: meeting.meeting_summary, at: meeting.meeting_summary_at ?? null } : null} />
         </div>
 
         <Panel

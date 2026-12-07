@@ -12,7 +12,7 @@ export default function Footer() {
           <Logo light />
           {/* >>> EDIT HERE: FOOTER - ABOUT BLURB <<< */}
           <p className="mt-4 max-w-sm text-white/70">Practical AI and tech training for kids, teens, professionals and growing businesses. Online or at our Calgary centre.</p>
-          <p className="mt-4 text-sm text-white/60"><a href={MAPS_URL} target="_blank" rel="noreferrer" className="underline">{ADDRESS}</a><br />{CONTACT_EMAIL}</p>
+          <p className="mt-4 text-sm text-white/60"><a href={MAPS_URL} target="_blank" rel="noreferrer" className="underline">{ADDRESS}</a><br /><a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-sun">{CONTACT_EMAIL}</a></p>
         </div>
         <div>
           {/* >>> EDIT HERE: FOOTER - COMPANY LINKS <<< */}

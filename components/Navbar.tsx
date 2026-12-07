@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Menu, ShoppingCart, X } from "lucide-react";
 import Logo from "./Logo";
+import { useCart } from "@/lib/cart";
 
 type Props = { email: string | null; isConsultant: boolean };
 
@@ -15,6 +16,7 @@ const PROGRAMS = [
 
 export default function Navbar({ email, isConsultant }: Props) {
   const [open, setOpen] = useState(false);
+  const cartCount = useCart().reduce((n, l) => n + l.qty, 0);
   const close = () => setOpen(false);
   const link = "rounded-full px-4 py-2 text-[15px] font-semibold text-ink/80 transition hover:bg-brand-soft hover:text-brand-deep";
 
@@ -52,8 +54,9 @@ export default function Navbar({ email, isConsultant }: Props) {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
-          <Link href="/shop" aria-label="Cart" className="rounded-full p-2.5 text-ink/70 hover:bg-brand-soft">
+          <Link href="/cart" aria-label={`Cart${cartCount ? `, ${cartCount} items` : ""}`} className="relative rounded-full p-2.5 text-ink/70 hover:bg-brand-soft">
             <ShoppingCart size={20} />
+            {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">{cartCount}</span>}
           </Link>
           {email ? (
             <>
@@ -93,6 +96,7 @@ export default function Navbar({ email, isConsultant }: Props) {
             </div>
             <Link href="/shop" onClick={close} className="rounded-xl px-3 py-3 font-semibold">Shop</Link>
             <Link href="/contact" onClick={close} className="rounded-xl px-3 py-3 font-semibold">Contact</Link>
+            <Link href="/cart" onClick={close} className="rounded-xl px-3 py-3 font-semibold">Cart{cartCount > 0 ? ` (${cartCount})` : ""}</Link>
             {email ? (
               <>
                 <p className="px-3 py-2 text-sm text-ink/60">Signed in as {email}</p>

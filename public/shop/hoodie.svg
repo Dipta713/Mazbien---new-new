@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Orange Mazbien hoodie"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1E6"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="690" cy="90" r="120" fill="#FFC247" opacity=".35"/><circle cx="90" cy="520" r="150" fill="#E8590C" opacity=".12"/>
+<ellipse cx="400" cy="548" rx="210" ry="18" fill="#000" opacity=".1"/>
+<path d="M250 150 L120 215 L70 400 L150 425 L190 320 L190 520 Q400 560 610 520 L610 320 L650 425 L730 400 L680 215 L550 150 Q400 215 250 150Z" fill="#E8590C"/>
+<path d="M250 150 Q400 215 550 150 Q535 70 400 62 Q265 70 250 150Z" fill="#C2410C"/>
+<path d="M300 150 Q400 200 500 150 Q490 100 400 96 Q310 100 300 150Z" fill="#7C2D12"/>
+<path d="M190 320 L190 520 Q400 560 610 520 L610 320" fill="none" stroke="#C2410C" stroke-width="6" opacity=".5"/>
+<path d="M300 440 Q400 470 500 440 L520 520 Q400 545 280 520Z" fill="#C2410C"/>
+<path d="M360 195 L355 275" stroke="#FFF1E6" stroke-width="8" stroke-linecap="round"/><path d="M440 195 L445 275" stroke="#FFF1E6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="355" cy="282" r="9" fill="#FFC247"/><circle cx="445" cy="282" r="9" fill="#FFC247"/>
+<rect x="352" y="318" width="96" height="96" rx="24" fill="#FFF1E6"/>
+<path d="M374 392 V342 L400 372 L426 342 V392" fill="none" stroke="#E8590C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="434" cy="332" r="8" fill="#FFC247"/>
+<path d="M120 215 L70 400 L150 425 L190 320Z" fill="#000" opacity=".08"/><path d="M680 215 L730 400 L650 425 L610 320Z" fill="#000" opacity=".08"/>
+</svg>

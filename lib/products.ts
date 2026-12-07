@@ -1,3 +1,5 @@
+import { PHOTOS } from "@/lib/photos";
+
 // >>> EDIT HERE: SHOP PRODUCTS (all fake for the prototype). Prices are in CAD dollars. <<<
 // kind: "merch" = physical item, "lesson" = weekly/monthly lesson plan, "certificate" = fake certificate course
 export type Product = {
@@ -6,8 +8,7 @@ export type Product = {
     name: string;
     price: number;
     was?: number;
-    emoji: string; // stands in for a picture. Swap for a real image later with the image field.
-    image?: string; // e.g. "/shop/hoodie.jpg" (put the file in /public/shop)
+    image?: string; // a photo URL, or a file in /public/shop like "/shop/hoodie.svg"
     blurb: string;
     learn: string[]; // "What you will learn" (or "what you get" for merch)
     plan?: { label: string; items: string[] }[]; // weekly / monthly lesson plan
@@ -16,29 +17,29 @@ export type Product = {
   export const PRODUCTS: Product[] = [
     // ---------- MERCH ----------
     {
-      id: "hoodie", kind: "merch", name: "Mazbien Hoodie", price: 59, emoji: "🧥",
+      id: "hoodie", kind: "merch", name: "Mazbien Hoodie", price: 59, image: "/shop/hoodie.svg",
       blurb: "Soft orange hoodie with the Mazbien IntelliHub logo on the chest.",
       learn: ["Unisex fit, sizes S to XL", "80% cotton, 20% polyester", "Logo embroidered on the chest"],
     },
     {
-      id: "mug", kind: "merch", name: "Code & Coffee Mug", price: 18, emoji: "☕",
+      id: "mug", kind: "merch", name: "Code & Coffee Mug", price: 18, image: "/shop/mug.svg",
       blurb: "A 12 oz ceramic mug for long study sessions.",
       learn: ["12 oz ceramic", "Dishwasher safe", "Logo on both sides"],
     },
     {
-      id: "tote", kind: "merch", name: "AI Tote Bag", price: 22, emoji: "👜",
+      id: "tote", kind: "merch", name: "AI Tote Bag", price: 22, image: "/shop/tote.svg",
       blurb: "Sturdy canvas tote that fits a laptop and notebook.",
       learn: ["Heavy canvas", "Fits a 15 inch laptop", "Inside pocket"],
     },
     {
-      id: "stickers", kind: "merch", name: "Sticker Pack (6)", price: 9, was: 12, emoji: "✨",
+      id: "stickers", kind: "merch", name: "Sticker Pack (6)", price: 9, was: 12, image: "/shop/stickers.svg",
       blurb: "Six waterproof stickers for your laptop or water bottle.",
       learn: ["6 stickers per pack", "Waterproof vinyl", "Fits any laptop"],
     },
   
     // ---------- LESSON PLANS ----------
     {
-      id: "learn-python-weekly", kind: "lesson", name: "Learn Python: 6-Week Plan", price: 59, was: 79, emoji: "🐍",
+      id: "learn-python-weekly", kind: "lesson", name: "Learn Python: 6-Week Plan", price: 59, was: 79, image: PHOTOS.code,
       blurb: "A beginner plan for people who have never coded. One topic each week, with practice.",
       learn: ["Write and run your first Python programs", "Use variables, loops and functions", "Build 2 small projects"],
       plan: [
@@ -51,7 +52,7 @@ export type Product = {
       ],
     },
     {
-      id: "ai-basics-weekly", kind: "lesson", name: "AI Basics: 4-Week Lesson Plan", price: 39, emoji: "🤖",
+      id: "ai-basics-weekly", kind: "lesson", name: "AI Basics: 4-Week Lesson Plan", price: 39, image: PHOTOS.laptops,
       blurb: "A beginner plan you can follow at home, one short lesson a week.",
       learn: ["What AI is and how it works", "How to write good prompts", "Using AI safely at work and school"],
       plan: [
@@ -62,7 +63,7 @@ export type Product = {
       ],
     },
     {
-      id: "kids-coding-monthly", kind: "lesson", name: "Kids Coding: 3-Month Plan", price: 79, was: 99, emoji: "🧒",
+      id: "kids-coding-monthly", kind: "lesson", name: "Kids Coding: 3-Month Plan", price: 79, was: 99, image: PHOTOS.workshop,
       blurb: "A monthly plan that takes kids from first blocks to their first game.",
       learn: ["Think like a programmer", "Build simple games and animations", "Debug their own projects"],
       plan: [
@@ -72,7 +73,7 @@ export type Product = {
       ],
     },
     {
-      id: "data-skills-monthly", kind: "lesson", name: "Data Skills for Work: 2-Month Plan", price: 69, emoji: "📊",
+      id: "data-skills-monthly", kind: "lesson", name: "Data Skills for Work: 2-Month Plan", price: 69, image: PHOTOS.meeting,
       blurb: "A practical plan for professionals who want to work with data.",
       learn: ["Clean and organize messy data", "Build charts that make sense", "Present findings to your team"],
       plan: [
@@ -83,7 +84,7 @@ export type Product = {
   
     // ---------- CERTIFICATES ----------
     {
-      id: "cert-ai-foundations", kind: "certificate", name: "AI Foundations Certificate", price: 149, was: 199, emoji: "🎓",
+      id: "cert-ai-foundations", kind: "certificate", name: "AI Foundations Certificate", price: 149, was: 199, image: PHOTOS.team,
       blurb: "Finish 6 short modules and earn a shareable certificate (prototype only, not a real credential).",
       learn: ["Core AI ideas in plain language", "Everyday AI tools for work", "Ethics, privacy and safe use"],
       plan: [
@@ -93,7 +94,7 @@ export type Product = {
       ],
     },
     {
-      id: "cert-ai-business", kind: "certificate", name: "AI for Business Certificate", price: 249, emoji: "💼",
+      id: "cert-ai-business", kind: "certificate", name: "AI for Business Certificate", price: 249, image: PHOTOS.mentor,
       blurb: "For teams and owners who want to use AI in real business tasks (prototype only).",
       learn: ["Find where AI saves time in your business", "Write policies for your team", "Measure results"],
       plan: [
