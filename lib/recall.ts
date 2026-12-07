@@ -8,13 +8,16 @@ const headers = () => ({ Authorization: `Token ${process.env.RECALL_API_KEY}`, "
 
 export const recallConfigured = () => !!process.env.RECALL_API_KEY;
 
-/** Schedules a bot to join at startISO. Recall wants at least 10 minutes notice. Returns the bot id, or null (never throws). */
+/** Schedules a bot to join at startISO (Recall wants 10+ minutes notice). If the meeting starts in under 10 minutes
+ *  or began less than 45 minutes ago, the bot joins right away instead. Returns the bot id, or null (never throws). */
 export async function scheduleBot(meetingUrl: string, startISO: string, assessmentId?: string): Promise<string | null> {
   if (!recallConfigured()) return null;
-  if (Date.parse(startISO) - Date.now() < 10 * 60_000) {
-    logIntegration({ service: "recall", action: "schedule bot", ok: false, detail: "meeting starts in under 10 minutes, bot not scheduled", assessmentId });
+  const minsAway = (Date.parse(startISO) - Date.now()) / 60_000;
+  if (minsAway < -45) {
+    logIntegration({ service: "recall", action: "schedule bot", ok: false, detail: "meeting started over 45 minutes ago, bot not sent", assessmentId });
     return null;
   }
+  const joinNow = minsAway < 10;
   try {
     const res = await fetch(`${base()}/bot/`, {
       method: "POST",
@@ -22,7 +25,7 @@ export async function scheduleBot(meetingUrl: string, startISO: string, assessme
       body: JSON.stringify({
         meeting_url: meetingUrl,
         bot_name: "Mazbien Notetaker",
-        join_at: startISO,
+        ...(joinNow ? {} : { join_at: startISO }),
         recording_config: { transcript: { provider: { recallai_streaming: { mode: "prioritize_low_latency", language_code: "en" } } } },
       }),
     });

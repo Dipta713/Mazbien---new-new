@@ -69,6 +69,35 @@ export async function createEvent(args: { startISO: string; endISO: string; clie
   return { eventId: json.id as string, meetLink: (json.hangoutLink as string | undefined) ?? null };
 }
 
+export type MeetEvent = { id: string; summary: string; startISO: string; meetLink: string; botId: string | null };
+
+/** Upcoming events on the consultant's calendar that have a Google Meet link, from 30 minutes ago to `hours` ahead. */
+export async function upcomingMeetEvents(hours: number): Promise<MeetEvent[]> {
+  const token = await accessToken();
+  const params = new URLSearchParams({
+    timeMin: new Date(Date.now() - 30 * 60000).toISOString(),
+    timeMax: new Date(Date.now() + hours * 3600000).toISOString(),
+    singleEvents: "true", orderBy: "startTime", maxResults: "50",
+  });
+  const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId())}/events?${params}`, { headers: { Authorization: `Bearer ${token}` } });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new GoogleError(json.error?.status ?? "events_list_error", json.error?.message ?? "Could not list events", res.status);
+  type Raw = { id: string; status?: string; summary?: string; hangoutLink?: string; start?: { dateTime?: string }; extendedProperties?: { private?: { recall_bot_id?: string } } };
+  return ((json.items ?? []) as Raw[])
+    .filter((e) => e.status !== "cancelled" && e.hangoutLink && e.start?.dateTime)
+    .map((e) => ({ id: e.id, summary: e.summary ?? "Meeting", startISO: e.start!.dateTime!, meetLink: e.hangoutLink!, botId: e.extendedProperties?.private?.recall_bot_id ?? null }));
+}
+
+/** Remembers on the Google event itself that a bot was sent, so the same meeting is never recorded twice. */
+export async function markEventBot(eventId: string, botId: string) {
+  const token = await accessToken();
+  await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId())}/events/${encodeURIComponent(eventId)}?sendUpdates=none`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ extendedProperties: { private: { recall_bot_id: botId } } }),
+  });
+}
+
 // ---- time zone helpers (so 9am means 9am in Calgary, also across daylight saving) ----
 function tzOffsetMs(utcMs: number): number {
   const p = Object.fromEntries(
