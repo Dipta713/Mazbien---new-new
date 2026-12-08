@@ -1,6 +1,7 @@
 # Mazbien IntelliHub: AI Training Needs Assessment
 
-A web app where a small business signs in with Google, answers a short tap-to-choose questionnaire about its departments and AI use, and receives a suggested training package plus add-ons, each with a plain-language reason. A Mazbien consultant reviews, adjusts and approves the recommendation, then meets the client through a booked Google Calendar / Meet slot.
+A web app where a small business signs in with Google, answers a short tap-to-choose questionnaire about its departments and AI use, and receives a suggested training package plus add-ons, each with a plain-language reason. Only consultants can approve a recommendation or call the consultant-only AI routes (checked in the route and by RLS).
+With: The consultant pages and consultant-only AI routes are a prototype stand-in for Mazbien's separate consultant system, and are restricted to the consultant role (checked in the route and by RLS).
 
 - **Live:** https://mazbien-new-new.vercel.app
 - **Repo:** https://github.com/Dipta713/Mazbien---new-new
